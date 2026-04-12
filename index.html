@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acme Bank – Portal Transaccional</title>
+  <meta name="description" content="Portal de autogestión bancaria Acme Bank">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏦</text></svg>">
+
+  <!-- Estilos base (siempre presentes: variables, reset, botones, formularios, flash) -->
+  <link rel="stylesheet" href="css/base.css">
+  <!--
+    Los módulos CSS de página se cargan dinámicamente por el router (utils.js):
+      auth.css     → login · register · recovery
+      dashboard.css → dashboard (sidebar + layout)
+      sections.css  → secciones internas del dashboard
+  -->
+</head>
+<body>
+
+  <!-- Punto de montaje de la SPA -->
+  <div id="app">
+    <!-- Cargando... -->
+    <div style="display:flex;align-items:center;justify-content:center;min-height:100vh;
+                background:linear-gradient(135deg,#0d1f4e,#1a3a7c);color:#c9a84c;
+                font-family:'Georgia',serif;font-size:1.5rem;gap:1rem;">
+      🏦 Cargando Acme Bank…
+    </div>
+  </div>
+
+  <!-- ── Módulos JS (orden importa) ──────────────────────────────────────── -->
+  <!-- 1. Capa de datos -->
+  <script src="js/store.js"></script>
+
+  <!-- 2. Utilidades y router -->
+  <script src="js/utils.js"></script>
+
+  <!-- 3. Controladores de páginas -->
+  <script src="js/login.js"></script>
+  <script src="js/register.js"></script>
+  <script src="js/recovery.js"></script>
+  <script src="js/dashboard.js"></script>
+
+  <!-- 4. Bootstrap: iniciar la app -->
+  <script>
+    (function init() {
+      // Si hay sesión activa ir al dashboard, si no al login
+      const session = Store.getSession();
+      Utils.navigate(session ? 'dashboard' : 'login');
+    })();
+  </script>
+
+</body>
+</html>

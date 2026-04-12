@@ -1,0 +1,62 @@
+<!-- html/recovery.html -->
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <div class="auth-logo">🔒</div>
+    <h1 class="auth-title">Recuperar Contraseña</h1>
+    <p class="auth-subtitle">Verifique su identidad para continuar</p>
+
+    <!-- Paso 1: verificar identidad -->
+    <form id="recoveryForm" novalidate>
+      <div class="form-group">
+        <label for="tipoId">Tipo de identificación</label>
+        <select id="tipoId" class="form-input" required>
+          <option value="">-- Seleccione --</option>
+          <option value="CC">Cédula de Ciudadanía</option>
+          <option value="CE">Cédula de Extranjería</option>
+          <option value="PA">Pasaporte</option>
+          <option value="TI">Tarjeta de Identidad</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="numId">Número de identificación</label>
+        <input type="text" id="numId" class="form-input" placeholder="Ej. 1234567890" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Correo electrónico registrado</label>
+        <input type="email" id="email" class="form-input" placeholder="correo@ejemplo.com" required>
+      </div>
+
+      <div id="recoveryMsg" class="flash-msg" style="display:none"></div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn--outline" onclick="Utils.navigate('login')">Cancelar</button>
+        <button type="submit" class="btn btn--primary">Verificar</button>
+      </div>
+    </form>
+
+    <!-- Paso 2: nueva contraseña -->
+    <form id="newPasswordForm" style="display:none" novalidate>
+      <p class="auth-subtitle" style="margin-bottom:1.2rem">Identidad verificada. Ingrese su nueva contraseña.</p>
+
+      <div class="form-group">
+        <label for="newPassword">Nueva contraseña</label>
+        <input type="password" id="newPassword" class="form-input" placeholder="Mínimo 6 caracteres" required>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirmar contraseña</label>
+        <input type="password" id="confirmPassword" class="form-input" placeholder="Repita la contraseña" required>
+      </div>
+
+      <div id="newPassMsg" class="flash-msg" style="display:none"></div>
+
+      <button type="submit" class="btn btn--primary btn--block">Actualizar contraseña</button>
+    </form>
+
+    <div class="auth-links" style="margin-top:1rem">
+      <a href="#" onclick="Utils.navigate('login')">← Volver al inicio de sesión</a>
+    </div>
+  </div>
+</div>

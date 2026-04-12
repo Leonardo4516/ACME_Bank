@@ -1,0 +1,61 @@
+<!-- html/dashboard.html -->
+<div class="dash-layout">
+
+  <!-- Overlay para cerrar el sidebar en móvil al tocar fuera -->
+  <div class="sidebar-overlay" id="sidebarOverlay" ></div>
+
+  <!-- ── Sidebar ─────────────────────────────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <span class="sidebar__icon">🏦</span>
+      <span class="sidebar__name">Acme Bank</span>
+      <!-- Botón X para cerrar el sidebar desde dentro en móvil -->
+      <button class="sidebar__close" id="btnCloseSidebar" aria-label="Cerrar menú">✕</button>
+    </div>
+
+    <div class="sidebar__account">
+      <div class="sidebar__acct-num" id="hdrCuenta">— — — —</div>
+      <div class="sidebar__balance" id="hdrSaldo">$0</div>
+      <div class="sidebar__owner" id="hdrNombre">Usuario</div>
+      <div class="sidebar__date">Desde: <span id="hdrFecha">—</span></div>
+    </div>
+
+    <nav class="sidebar__nav">
+      <button class="nav-item active" data-section="resumen">
+        <span class="nav-item__icon">📊</span> Resumen de cuenta
+      </button>
+      <button class="nav-item" data-section="transacciones">
+        <span class="nav-item__icon">📋</span> Transacciones
+      </button>
+      <button class="nav-item" data-section="consignacion">
+        <span class="nav-item__icon">💳</span> Consignación
+      </button>
+      <button class="nav-item" data-section="retiro">
+        <span class="nav-item__icon">💸</span> Retiro de dinero
+      </button>
+      <button class="nav-item" data-section="servicios">
+        <span class="nav-item__icon">🏠</span> Pago de servicios
+      </button>
+      <button class="nav-item" data-section="certificado">
+        <span class="nav-item__icon">📜</span> Certificado bancario
+      </button>
+    </nav>
+
+    <button id="btnLogout" class="sidebar__logout">
+      <span>⏻</span> Cerrar sesión
+    </button>
+  </aside>
+
+  <!-- ── Contenido principal ───────────────────────────────────────────── -->
+  <main class="dash-main">
+    <!-- Topbar con hamburguesa para móviles -->
+    <header class="dash-topbar">
+      <button class="hamburger" id="btnMenu" aria-label="Abrir menú">☰</button>
+      <span class="dash-topbar__title">Acme Bank</span>
+    </header>
+
+    <div id="dashContent" class="dash-content">
+      <!-- Las secciones se inyectan aquí dinámicamente -->
+    </div>
+  </main>
+</div>
