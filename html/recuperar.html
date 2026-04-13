@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acme Bank - Recuperar Contraseña</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/login.css" />
+</head>
+<body>
+
+  <bank-header></bank-header>
+
+  <main class="login-main">
+
+    <!-- Panel 1: formulario de verificación de identidad -->
+    <div class="login-card" id="panelVerificar">
+      <h2 class="login-title">&#128273; Recuperar contraseña</h2>
+      <p class="login-subtitle">Ingresa tus datos para verificar tu identidad.</p>
+
+      <form id="recForm" novalidate>
+        <div class="field-group">
+          <label for="rcTipoId">Tipo de identificación</label>
+          <select id="rcTipoId" required>
+            <option value="">-- Selecciona --</option>
+            <option value="CC">Cédula de Ciudadanía</option>
+            <option value="CE">Cédula de Extranjería</option>
+            <option value="PA">Pasaporte</option>
+          </select>
+          <span class="error-msg" id="err-rcTipoId"></span>
+        </div>
+
+        <div class="field-group">
+          <label for="rcNumId">Número de identificación</label>
+          <input type="text" id="rcNumId" placeholder="Ej: 1000234567" required />
+          <span class="error-msg" id="err-rcNumId"></span>
+        </div>
+
+        <div class="field-group">
+          <label for="rcCorreo">Correo electrónico registrado</label>
+          <input type="email" id="rcCorreo" placeholder="ejemplo@correo.com" required />
+          <span class="error-msg" id="err-rcCorreo"></span>
+        </div>
+
+        <div class="alert-error hidden" id="recError">
+          &#10060; Los datos no coinciden con ninguna cuenta registrada.
+        </div>
+
+        <button type="submit" class="btn-primary">Verificar identidad</button>
+        <button type="button" class="btn-secondary" onclick="window.location.href='../index.html'">Cancelar</button>
+      </form>
+    </div>
+
+    <!-- Panel 2: formulario para asignar nueva contraseña (oculto inicialmente) -->
+    <div class="login-card hidden" id="panelNuevaPassword">
+      <h2 class="login-title">&#128274; Nueva contraseña</h2>
+      <p class="login-subtitle">Asigna una contraseña nueva para tu cuenta.</p>
+
+      <form id="newPassForm" novalidate>
+        <div class="field-group">
+          <label for="nuevaPassword">Nueva contraseña</label>
+          <input type="password" id="nuevaPassword" placeholder="Mínimo 6 caracteres" required />
+          <span class="error-msg" id="err-nuevaPassword"></span>
+        </div>
+
+        <div class="field-group">
+          <label for="confirmarPassword">Confirmar contraseña</label>
+          <input type="password" id="confirmarPassword" placeholder="Repite la contraseña" required />
+          <span class="error-msg" id="err-confirmarPassword"></span>
+        </div>
+
+        <div class="alert-success hidden" id="recExito">
+          &#9989; Contraseña actualizada correctamente.
+          <a href="../index.html" style="display:block;margin-top:8px;color:#166534;font-weight:500;">Ir al inicio de sesión &#8594;</a>
+        </div>
+
+        <button type="submit" class="btn-primary" id="btnCambiar">Cambiar contraseña</button>
+        <button type="button" class="btn-secondary" onclick="window.location.href='../index.html'">Cancelar</button>
+      </form>
+    </div>
+
+  </main>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/recuperar.js"></script>
+</body>
+</html>

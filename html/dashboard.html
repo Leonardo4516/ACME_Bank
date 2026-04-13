@@ -1,61 +1,160 @@
-<!-- html/dashboard.html -->
-<div class="dash-layout">
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acme Bank - Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body>
 
-  <!-- Overlay para cerrar el sidebar en móvil al tocar fuera -->
-  <div class="sidebar-overlay" id="sidebarOverlay" ></div>
+  <!-- Barra superior con logo y botón de cerrar sesión -->
+  <header class="dash-header">
+    <div class="dash-logo">&#127974; ACME <span>BANK</span></div>
+    <button class="btn-logout" id="btnLogout">&#128682; Cerrar sesión</button>
+  </header>
 
-  <!-- ── Sidebar ─────────────────────────────────────────────────────────── -->
-  <aside class="sidebar">
-    <div class="sidebar__brand">
-      <span class="sidebar__icon">🏦</span>
-      <span class="sidebar__name">Acme Bank</span>
-      <!-- Botón X para cerrar el sidebar desde dentro en móvil -->
-      <button class="sidebar__close" id="btnCloseSidebar" aria-label="Cerrar menú">✕</button>
-    </div>
+  <div class="dash-layout">
 
-    <div class="sidebar__account">
-      <div class="sidebar__acct-num" id="hdrCuenta">— — — —</div>
-      <div class="sidebar__balance" id="hdrSaldo">$0</div>
-      <div class="sidebar__owner" id="hdrNombre">Usuario</div>
-      <div class="sidebar__date">Desde: <span id="hdrFecha">—</span></div>
-    </div>
-
-    <nav class="sidebar__nav">
-      <button class="nav-item active" data-section="resumen">
-        <span class="nav-item__icon">📊</span> Resumen de cuenta
-      </button>
-      <button class="nav-item" data-section="transacciones">
-        <span class="nav-item__icon">📋</span> Transacciones
-      </button>
-      <button class="nav-item" data-section="consignacion">
-        <span class="nav-item__icon">💳</span> Consignación
-      </button>
-      <button class="nav-item" data-section="retiro">
-        <span class="nav-item__icon">💸</span> Retiro de dinero
-      </button>
-      <button class="nav-item" data-section="servicios">
-        <span class="nav-item__icon">🏠</span> Pago de servicios
-      </button>
-      <button class="nav-item" data-section="certificado">
-        <span class="nav-item__icon">📜</span> Certificado bancario
-      </button>
+    <!-- Menú lateral de navegación -->
+    <nav class="dash-nav">
+      <ul>
+        <li><button class="nav-btn active" data-panel="resumenCuenta">&#127968; Mi cuenta</button></li>
+        <li><button class="nav-btn" data-panel="transacciones">&#128203; Transacciones</button></li>
+        <li><button class="nav-btn" data-panel="consignacion">&#128176; Consignación</button></li>
+        <li><button class="nav-btn" data-panel="retiro">&#128181; Retiro</button></li>
+        <li><button class="nav-btn" data-panel="servicios">&#9889; Servicios públicos</button></li>
+        <li><button class="nav-btn" data-panel="certificado">&#128196; Certificado bancario</button></li>
+      </ul>
     </nav>
 
-    <button id="btnLogout" class="sidebar__logout">
-      <span>⏻</span> Cerrar sesión
-    </button>
-  </aside>
+    <!-- Área de contenido dinámico -->
+    <main class="dash-content" id="dashContent">
 
-  <!-- ── Contenido principal ───────────────────────────────────────────── -->
-  <main class="dash-main">
-    <!-- Topbar con hamburguesa para móviles -->
-    <header class="dash-topbar">
-      <button class="hamburger" id="btnMenu" aria-label="Abrir menú">☰</button>
-      <span class="dash-topbar__title">Acme Bank</span>
-    </header>
+      <!-- ── Panel: resumen de cuenta ── -->
+      <section id="panel-resumenCuenta" class="panel active">
+        <h2 class="panel-title">&#127968; Resumen de cuenta</h2>
+        <div class="account-card">
+          <div class="account-card-top">
+            <span class="account-label">Titular</span>
+            <span class="account-name" id="cardNombre"></span>
+          </div>
+          <div class="account-card-mid">
+            <div>
+              <span class="account-label">Número de cuenta</span>
+              <span class="account-value" id="cardCuenta"></span>
+            </div>
+            <div>
+              <span class="account-label">Fecha de apertura</span>
+              <span class="account-value" id="cardFecha"></span>
+            </div>
+          </div>
+          <div class="account-card-bottom">
+            <span class="account-label">Saldo disponible</span>
+            <span class="account-saldo" id="cardSaldo"></span>
+          </div>
+        </div>
+      </section>
 
-    <div id="dashContent" class="dash-content">
-      <!-- Las secciones se inyectan aquí dinámicamente -->
-    </div>
-  </main>
-</div>
+      <!-- ── Panel: resumen de transacciones ── -->
+      <section id="panel-transacciones" class="panel">
+        <h2 class="panel-title">&#128203; últimas transacciones</h2>
+        <div class="table-wrap">
+          <table class="tx-table" id="txTable">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Referencia</th>
+                <th>Tipo</th>
+                <th>Concepto</th>
+                <th>Valor</th>
+              </tr>
+            </thead>
+            <tbody id="txBody">
+              <tr><td colspan="5" class="empty-row">Sin transacciones registradas.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <button class="btn-print" onclick="window.print()">&#128438; Imprimir resumen</button>
+      </section>
+
+      <!-- ── Panel: consignación ── -->
+      <section id="panel-consignacion" class="panel">
+        <h2 class="panel-title">&#128176; Consignación electrónica</h2>
+        <div class="op-info-bar" id="opInfoConsig"></div>
+        <form class="op-form" id="formConsig" novalidate>
+          <div class="field-group">
+            <label for="valorConsig">Valor a consignar ($)</label>
+            <input type="number" id="valorConsig" placeholder="0.00" min="1" required />
+            <span class="error-msg" id="err-valorConsig"></span>
+          </div>
+          <button type="submit" class="btn-primary">Consignar</button>
+        </form>
+        <div class="tx-resumen hidden" id="resumenConsig"></div>
+      </section>
+
+      <!-- ── Panel: retiro ── -->
+      <section id="panel-retiro" class="panel">
+        <h2 class="panel-title">&#128181; Retiro de dinero</h2>
+        <div class="op-info-bar" id="opInfoRetiro"></div>
+        <form class="op-form" id="formRetiro" novalidate>
+          <div class="field-group">
+            <label for="valorRetiro">Valor a retirar ($)</label>
+            <input type="number" id="valorRetiro" placeholder="0.00" min="1" required />
+            <span class="error-msg" id="err-valorRetiro"></span>
+          </div>
+          <button type="submit" class="btn-primary">Retirar</button>
+        </form>
+        <div class="tx-resumen hidden" id="resumenRetiro"></div>
+      </section>
+
+      <!-- ── Panel: pago de servicios públicos ── -->
+      <section id="panel-servicios" class="panel">
+        <h2 class="panel-title">&#9889; Pago de servicios públicos</h2>
+        <div class="op-info-bar" id="opInfoServ"></div>
+        <form class="op-form" id="formServicios" novalidate>
+          <div class="field-group">
+            <label for="tipoServicio">Servicio a pagar</label>
+            <select id="tipoServicio" required>
+              <option value="">-- Selecciona --</option>
+              <option value="Energía">&#128161; Energía</option>
+              <option value="Agua">&#128167; Agua</option>
+              <option value="Gas natural">&#128293; Gas natural</option>
+              <option value="Internet">&#127760; Internet</option>
+            </select>
+            <span class="error-msg" id="err-tipoServicio"></span>
+          </div>
+          <div class="field-group">
+            <label for="refServicio">Referencia del servicio</label>
+            <input type="text" id="refServicio" placeholder="Número de factura" required />
+            <span class="error-msg" id="err-refServicio"></span>
+          </div>
+          <div class="field-group">
+            <label for="valorServicio">Valor a pagar ($)</label>
+            <input type="number" id="valorServicio" placeholder="0.00" min="1" required />
+            <span class="error-msg" id="err-valorServicio"></span>
+          </div>
+          <button type="submit" class="btn-primary">Pagar servicio</button>
+        </form>
+        <div class="tx-resumen hidden" id="resumenServicios"></div>
+      </section>
+
+      <!-- ── Panel: certificado bancario ── -->
+      <section id="panel-certificado" class="panel certificado-panel">
+        <h2 class="panel-title">&#128196; Certificado bancario</h2>
+        <div class="certificado-wrap" id="certificadoDoc">
+          <!-- Se genera dinámicamente con JS -->
+        </div>
+        <button class="btn-print" onclick="window.print()">&#128438; Imprimir certificado</button>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>
