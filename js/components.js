@@ -6,7 +6,7 @@ class BankHeader extends HTMLElement {
   // connectedCallback se ejecuta cuando el elemento se inserta en el DOM
   connectedCallback() {
     this.innerHTML = `
-      <div class="bank-logo">&#127981; ACME <span>BANK</span></div>
+      <div class="bank-logo">&#127974; ACME <span>BANK</span></div>
     `;
   }
 }
