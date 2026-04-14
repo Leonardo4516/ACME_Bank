@@ -72,6 +72,12 @@ bank-header .bank-logo span {
   letter-spacing: 0.5px;
   text-transform: uppercase;
 }
+
+#rcNumId::-webkit-outer-spin-button, input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
 .field-group input,
 .field-group select {
   border: 1px solid #d4cfc9;
