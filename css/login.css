@@ -1,0 +1,180 @@
+/* Reset y base tipográfica */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: #EDE8E4;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Encabezado del banco (web component) ── */
+bank-header {
+  display: block;
+  background-color: #010101;
+  padding: 18px 40px;
+}
+bank-header .bank-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  color: #F9F9F9;
+  letter-spacing: 2px;
+}
+bank-header .bank-logo span {
+  color: #676767;
+}
+
+/* ── Área central de la tarjeta ── */
+.login-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+/* Tarjeta blanca del formulario */
+.login-card {
+  background-color: #F9F9F9;
+  border: 1px solid #d4cfc9;
+  border-radius: 4px;
+  padding: 44px 40px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 6px 24px rgba(1,1,1,0.08);
+}
+
+/* Títulos dentro de la tarjeta */
+.login-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: #010101;
+  margin-bottom: 6px;
+}
+.login-subtitle {
+  font-size: 0.9rem;
+  color: #676767;
+  margin-bottom: 28px;
+}
+
+/* ── Grupos de campo: label + input + error ── */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+.field-group label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #010101;
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.field-group input,
+.field-group select {
+  border: 1px solid #d4cfc9;
+  border-radius: 3px;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  font-family: 'DM Sans', sans-serif;
+  color: #010101;
+  background-color: #F9F9F9;
+  transition: border-color 0.2s;
+  outline: none;
+}
+.field-group input:focus,
+.field-group select:focus {
+  border-color: #010101;
+}
+/* Estado inválido del campo */
+.field-group input.invalid,
+.field-group select.invalid {
+  border-color: #c0392b;
+}
+
+/* Mensaje de error bajo cada campo */
+.error-msg {
+  font-size: 0.78rem;
+  color: #c0392b;
+  margin-top: 4px;
+  min-height: 16px;
+}
+
+/* Alerta de error global del formulario */
+.alert-error {
+  background-color: #fdf0ef;
+  border: 1px solid #e8a09a;
+  border-radius: 3px;
+  color: #c0392b;
+  font-size: 0.88rem;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+}
+.alert-success {
+  background-color: #f0fdf4;
+  border: 1px solid #86efac;
+  border-radius: 3px;
+  color: #166534;
+  font-size: 0.88rem;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+}
+.hidden { display: none !important; }
+
+/* Botón principal */
+.btn-primary {
+  width: 100%;
+  background-color: #010101;
+  color: #F9F9F9;
+  border: none;
+  border-radius: 3px;
+  padding: 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin-top: 4px;
+}
+.btn-primary:hover { background-color: #333; }
+
+/* Botón secundario (cancelar, etc.) */
+.btn-secondary {
+  width: 100%;
+  background-color: transparent;
+  color: #676767;
+  border: 1px solid #d4cfc9;
+  border-radius: 3px;
+  padding: 11px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin-top: 8px;
+}
+.btn-secondary:hover { background-color: #EDE8E4; }
+
+/* Hipervínculos al pie del formulario */
+.login-links {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.login-links a {
+  font-size: 0.85rem;
+  color: #676767;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.login-links a:hover { color: #010101; }
+
+/* ── Responsive: pantallas pequeñas ── */
+@media (max-width: 480px) {
+  .login-card { padding: 32px 20px; }
+  .login-links { flex-direction: column; align-items: center; }
+}

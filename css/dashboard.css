@@ -1,0 +1,312 @@
+/* Base y tipografía para el dashboard */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: #EDE8E4;
+  min-height: 100vh;
+  color: #010101;
+}
+
+/* ── Barra superior ── */
+.dash-header {
+  background-color: #010101;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 32px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.dash-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: #F9F9F9;
+  letter-spacing: 2px;
+}
+.dash-logo span { color: #676767; }
+
+/* Botón de cierre de sesión en el header */
+.btn-logout {
+  background: transparent;
+  border: 1px solid #676767;
+  color: #F9F9F9;
+  padding: 7px 16px;
+  border-radius: 3px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.btn-logout:hover { background-color: #333; }
+
+/* ── Layout de dos columnas: nav + contenido ── */
+.dash-layout {
+  display: flex;
+  min-height: calc(100vh - 54px);
+}
+
+/* Menú lateral */
+.dash-nav {
+  width: 220px;
+  background-color: #F9F9F9;
+  border-right: 1px solid #d4cfc9;
+  padding: 24px 0;
+  flex-shrink: 0;
+}
+.dash-nav ul { list-style: none; }
+.dash-nav li { border-bottom: 1px solid #EDE8E4; }
+
+/* Botones del menú lateral */
+.nav-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 14px 20px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  color: #676767;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+.nav-btn:hover { background-color: #EDE8E4; color: #010101; }
+
+/* Estado activo del ítem de menú */
+.nav-btn.active {
+  background-color: #010101;
+  color: #F9F9F9;
+  font-weight: 500;
+}
+
+/* Área de contenido dinámica */
+.dash-content {
+  flex: 1;
+  padding: 36px 40px;
+  overflow-y: auto;
+}
+
+/* Título de cada sección */
+.panel-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: #010101;
+  margin-bottom: 24px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #d4cfc9;
+}
+
+/* Ocultación de paneles no activos */
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ── Tarjeta de cuenta en el resumen ── */
+.account-card {
+  background-color: #010101;
+  color: #F9F9F9;
+  border-radius: 6px;
+  padding: 28px 32px;
+  max-width: 560px;
+  box-shadow: 0 8px 28px rgba(1,1,1,0.18);
+}
+.account-card-top { margin-bottom: 20px; }
+.account-card-mid {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.account-label {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #676767;
+  margin-bottom: 4px;
+}
+.account-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: #F9F9F9;
+}
+.account-value {
+  font-size: 0.95rem;
+  color: #EDE8E4;
+}
+.account-card-bottom { border-top: 1px solid #333; padding-top: 16px; }
+.account-saldo {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: #F9F9F9;
+}
+
+/* ── Tabla de transacciones ── */
+.table-wrap {
+  overflow-x: auto;
+  margin-bottom: 16px;
+}
+.tx-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  background-color: #F9F9F9;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.tx-table thead {
+  background-color: #010101;
+  color: #F9F9F9;
+}
+.tx-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 500;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.tx-table td {
+  padding: 10px 16px;
+  border-bottom: 1px solid #EDE8E4;
+  color: #010101;
+}
+.tx-table tr:last-child td { border-bottom: none; }
+.tx-table tr:hover td { background-color: #EDE8E4; }
+.empty-row { text-align: center; color: #676767; padding: 24px !important; }
+
+/* ── Formularios de operación ── */
+.op-info-bar {
+  background-color: #F9F9F9;
+  border: 1px solid #d4cfc9;
+  border-radius: 4px;
+  padding: 14px 20px;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  color: #010101;
+  max-width: 480px;
+}
+.op-info-bar strong { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: #676767; margin-bottom: 4px; }
+
+.op-form {
+  max-width: 480px;
+}
+.field-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+.field-group label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #010101;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.field-group input,
+.field-group select {
+  border: 1px solid #d4cfc9;
+  border-radius: 3px;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  font-family: 'DM Sans', sans-serif;
+  color: #010101;
+  background-color: #F9F9F9;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.field-group input:focus,
+.field-group select:focus { border-color: #010101; }
+.field-group input.invalid,
+.field-group select.invalid { border-color: #c0392b; }
+.error-msg { font-size: 0.78rem; color: #c0392b; margin-top: 4px; min-height: 16px; }
+
+/* Botón de acción principal */
+.btn-primary {
+  background-color: #010101;
+  color: #F9F9F9;
+  border: none;
+  border-radius: 3px;
+  padding: 11px 28px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.btn-primary:hover { background-color: #333; }
+
+/* Botón de imprimir */
+.btn-print {
+  background-color: #676767;
+  color: #F9F9F9;
+  border: none;
+  border-radius: 3px;
+  padding: 9px 20px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin-top: 8px;
+}
+.btn-print:hover { background-color: #444; }
+
+/* ── Resumen de transacción tras operar ── */
+.tx-resumen {
+  background-color: #f0fdf4;
+  border: 1px solid #86efac;
+  border-radius: 4px;
+  padding: 18px 24px;
+  max-width: 480px;
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: #010101;
+}
+.tx-resumen h3 { font-size: 1rem; margin-bottom: 12px; color: #166534; }
+.tx-resumen p { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid #bbf7d0; }
+.tx-resumen p:last-child { border-bottom: none; }
+.tx-resumen p strong { color: #676767; font-weight: 400; }
+.hidden { display: none !important; }
+
+/* ── Certificado bancario ── */
+.certificado-wrap {
+  background-color: #F9F9F9;
+  border: 2px solid #010101;
+  border-radius: 4px;
+  padding: 40px 48px;
+  max-width: 640px;
+  line-height: 1.7;
+}
+.cert-header { text-align: center; margin-bottom: 28px; }
+.cert-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  letter-spacing: 2px;
+  color: #010101;
+}
+.cert-logo span { color: #676767; }
+.cert-sub { font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; color: #676767; margin-top: 4px; }
+.cert-body { font-size: 0.95rem; color: #010101; text-align: justify; }
+.cert-body strong { font-weight: 600; }
+.cert-firma { margin-top: 40px; text-align: right; font-size: 0.85rem; color: #676767; }
+.cert-firma strong { display: block; font-size: 0.9rem; color: #010101; font-family: 'Playfair Display', serif; }
+
+/* ── Responsive: colapso del menú en móvil ── */
+@media (max-width: 700px) {
+  .dash-layout { flex-direction: column; }
+  .dash-nav { width: 100%; border-right: none; border-bottom: 1px solid #d4cfc9; padding: 8px 0; display: flex; overflow-x: auto; }
+  .dash-nav ul { display: flex; flex-direction: row; }
+  .dash-nav li { border-bottom: none; border-right: 1px solid #EDE8E4; white-space: nowrap; }
+  .nav-btn { padding: 10px 16px; font-size: 0.8rem; }
+  .dash-content { padding: 24px 16px; }
+  .account-card { padding: 20px; }
+}
+
+/* Estilos solo para impresión */
+@media print {
+  .dash-header, .dash-nav, .btn-print, .btn-logout, .btn-primary, .op-form, .op-info-bar { display: none !important; }
+  .dash-content { padding: 0; }
+  .panel { display: block !important; }
+  body { background: #fff; }
+}

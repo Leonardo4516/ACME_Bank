@@ -1,0 +1,49 @@
+/* Estilos específicos del formulario de registro */
+
+/* Tarjeta ampliada para el formulario de dos columnas */
+.wide-card {
+  max-width: 720px;
+}
+
+/* Grid de dos columnas en pantallas medianas y grandes */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 20px;
+}
+
+/* Campos que ocupan las dos columnas (correo, dirección) */
+.full-width {
+  grid-column: 1 / -1;
+}
+
+/* Ícono grande centrado en el panel de resumen */
+.resumen-icon {
+  font-size: 3rem;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+/* Tabla de datos del resumen de cuenta */
+.resumen-datos {
+  background-color: #EDE8E4;
+  border-radius: 4px;
+  padding: 20px 24px;
+  margin-top: 16px;
+}
+.resumen-datos p {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  padding: 6px 0;
+  border-bottom: 1px solid #d4cfc9;
+  color: #010101;
+}
+.resumen-datos p:last-child { border-bottom: none; }
+.resumen-datos p strong { color: #676767; font-weight: 400; }
+
+/* En móvil, volver a una sola columna */
+@media (max-width: 600px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .full-width { grid-column: 1; }
+}
