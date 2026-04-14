@@ -68,7 +68,7 @@ function generarCertificado(usuario) {
   const hoy = new Date().toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' });
   document.getElementById('certificadoDoc').innerHTML = `
     <div class="cert-header">
-      <div class="cert-logo">&#127981; ACME <span>BANK</span></div>
+      <div class="cert-logo">&#127974; ACME <span>BANK</span></div>
       <div class="cert-sub">Certificado de cuenta activa</div>
     </div>
     <div class="cert-body">
