@@ -1,5 +1,5 @@
-// Web Components compartidos: encabezado y pie de página del banco
-// Definen elementos HTML personalizados (<bank-header>, <bank-footer>) reutilizables
+// Web Components compartidos: encabezado del banco
+// Definen elementos HTML personalizados (<bank-header>) reutilizables
 // en todas las páginas sin repetir markup ni estilos.
 
 class BankHeader extends HTMLElement {
@@ -12,13 +12,3 @@ class BankHeader extends HTMLElement {
 }
 customElements.define('bank-header', BankHeader);
 
-
-class BankFooter extends HTMLElement {
-  // Pie de página simple con año dinámico
-  connectedCallback() {
-    this.innerHTML = `
-      <p>&#169; ${new Date().getFullYear()} Acme Bank &mdash; Todos los derechos reservados.</p>
-    `;
-  }
-}
-customElements.define('bank-footer', BankFooter);

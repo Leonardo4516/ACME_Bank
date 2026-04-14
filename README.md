@@ -7,7 +7,7 @@ Aplicación web de autogestión bancaria desarrollada con **HTML, CSS y JavaScri
 ## &#128194; Estructura del proyecto
 
 ```
-AcmeBank/
+ProyectoAcmebank_JavaScript_GelvezSamuelHernandezLeonardo/
 ├── index.html              # Página de inicio de sesión
 ├── README.md
 ├── css/
