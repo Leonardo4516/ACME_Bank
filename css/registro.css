@@ -12,6 +12,11 @@
   gap: 0 20px;
 }
 
+#rNumId::-webkit-outer-spin-button, input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
 /* Campos que ocupan las dos columnas (correo, dirección) */
 .full-width {
   grid-column: 1 / -1;

@@ -9,12 +9,15 @@ const validaciones = {
   rTipoId:    v => v ? '' : 'Selecciona el tipo de identificación.',
   rNumId:     v => v.trim() ? '' : 'Ingresa el número de identificación.',
   rNombres:   v => v.trim() ? '' : 'Ingresa tus nombres.',
+  rNombres:   v => v.trim() !== String ? '' : 'Está ingresando valores inválidos.',
   rApellidos: v => v.trim() ? '' : 'Ingresa tus apellidos.',
+  rApellidos: v => v.trim() !== String ? '' : 'Está ingresando valores inválidos.',
   rGenero:    v => v ? '' : 'Selecciona el género.',
   rTelefono:  v => /^\d{7,10}$/.test(v.trim()) ? '' : 'Teléfono inválido (7-10 dígitos).',
   rCorreo:    v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Correo electrónico inválido.',
   rDireccion: v => v.trim() ? '' : 'Ingresa tu dirección.',
   rCiudad:    v => v.trim() ? '' : 'Ingresa tu ciudad.',
+  rCiudad:    v => v.trim() !== String ? '' : 'Está ingresando valores inválidos.',
   rPassword:  v => v.length >= 6 ? '' : 'La contraseña debe tener mínimo 6 caracteres.'
 };
 
