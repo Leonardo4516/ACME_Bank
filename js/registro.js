@@ -7,7 +7,7 @@ const regForm = document.getElementById('regForm');
 // Mapa de validaciones: id de campo → función que devuelve mensaje de error o ""
 const validaciones = {
   rTipoId:    v => v ? '' : 'Selecciona el tipo de identificación.',
-  rNumId:     v => v.trim() ? '' : 'Ingresa el número de identificación.',
+  rNumId:     v => /[^0-9]/g.test(v.trim()) ? 'Ingresa el número de identificación.' : '',
   rNombres:   v => ( v.trim() ? '' : 'Ingresa tus nombres.') || ( v.trim() !== String ? '' : 'Está ingresando valores inválidos.' ),
   rApellidos: v => ( v.trim() ? '' : 'Ingresa tus apellidos.') || ( v.trim() !== String ? '' : 'Está ingresando valores inválidos.' ),
   rGenero:    v => v ? '' : 'Selecciona el género.',
