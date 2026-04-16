@@ -7,14 +7,36 @@ const regForm = document.getElementById('regForm');
 // Mapa de validaciones: id de campo → función que devuelve mensaje de error o ""
 const validaciones = {
   rTipoId:    v => v ? '' : 'Selecciona el tipo de identificación.',
-  rNumId:     v => /[^0-9]/g.test(v.trim()) ? 'Ingresa el número de identificación.' : '',
-  rNombres:   v => ( v.trim() ? '' : 'Ingresa tus nombres.') || ( v.trim() !== String ? '' : 'Está ingresando valores inválidos.' ),
-  rApellidos: v => ( v.trim() ? '' : 'Ingresa tus apellidos.') || ( v.trim() !== String ? '' : 'Está ingresando valores inválidos.' ),
+
+  rNumId:     v => { 
+    if(/[^0-9]/g.test(v.trim())) return 'Ingresa el número de identificación valido.';
+    if(!v.trim()) return 'Ingresa un numero de identificacion'; 
+    return '';
+  }, 
+
+  rNombres:   v => {
+    if (!v.trim()) return 'Ingresa tus nombres.';
+    if (!/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/.test(v.trim())) return 'Solo se permiten letras en el nombre.';
+    return '';
+  }, 
+   
+  rApellidos:  v => {
+    if (!v.trim()) return 'Ingresa tus Apellidos.';
+    if (!/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/.test(v.trim())) return 'Solo se permiten letras en el apellido.';
+    return '';
+  },
+   
   rGenero:    v => v ? '' : 'Selecciona el género.',
   rTelefono:  v => /^\d{7,10}$/.test(v.trim()) ? '' : 'Teléfono inválido (7-10 dígitos).',
   rCorreo:    v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Correo electrónico inválido.',
   rDireccion: v => v.trim() ? '' : 'Ingresa tu dirección.',
-  rCiudad:    v => ( v.trim() ? '' : 'Ingresa tu ciudad.') || ( v.trim() !== String ? '' : 'Está ingresando valores inválidos.' ),
+  
+  rCiudad:    v => {
+    if (!v.trim()) return 'Ingresa tu ciudad.';
+    if (!/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/.test(v.trim())) return 'Solo se permiten letras en la ciudad.';
+    return '';
+  },
+  
   rPassword:  v => v.length >= 6 ? '' : 'La contraseña debe tener mínimo 6 caracteres.'
 };
 
