@@ -55,7 +55,11 @@ body {
   padding: 24px 0;
   flex-shrink: 0;
 }
-.dash-nav ul { list-style: none; }
+.dash-nav ul { 
+  list-style: none; 
+  position: fixed; 
+}
+
 .dash-nav li { border-bottom: 1px solid #EDE8E4; }
 
 /* Botones del menú lateral */
@@ -275,8 +279,8 @@ body {
   border: 2px solid #010101;
   border-radius: 4px;
   padding: 40px 48px;
-  max-width: 640px;
-  line-height: 1.7;
+  max-width: 800px;
+  line-height: 2.8;
 }
 
 .cert-header { text-align: center; margin-bottom: 28px; }
