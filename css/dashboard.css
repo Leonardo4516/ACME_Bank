@@ -275,8 +275,8 @@ body {
   border: 2px solid #010101;
   border-radius: 4px;
   padding: 40px 48px;
-  max-width: 640px;
-  line-height: 1.7;
+  max-width: 800px;
+  line-height: 2.8;
 }
 
 .cert-header { text-align: center; margin-bottom: 28px; }
