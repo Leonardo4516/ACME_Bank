@@ -55,11 +55,10 @@ body {
   padding: 24px 0;
   flex-shrink: 0;
 }
-.dash-nav ul { 
-  list-style: none; 
+.dash-nav ul {
   position: fixed; 
+  list-style: none; 
 }
-
 .dash-nav li { border-bottom: 1px solid #EDE8E4; }
 
 /* Botones del menú lateral */
