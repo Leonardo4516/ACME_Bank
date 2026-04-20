@@ -43,7 +43,24 @@ function poblarBarrasInfo(u) {
   });
 }
 
+// ── Llena la tabla con las últimas 10 transacciones ─────────────────────
+function poblarTransacciones(numeroCuenta) {
+  const txs  = Storage.getTransacciones(numeroCuenta);
+  const body = document.getElementById('txBody');
+  const ultimas = txs.slice(-10).reverse();
 
+  if (!ultimas.length) return;
+
+  body.innerHTML = ultimas.map(tx => `
+    <tr>
+      <td>${tx.fecha}</td>
+      <td>${tx.referencia}</td>
+      <td>${tx.tipo}</td>
+      <td>${tx.concepto}</td>
+      <td>${formatMoney(tx.valor)}</td>
+    </tr>
+  `).join('');
+}
 
 // ── Genera el HTML del certificado bancario con los datos del usuario ────
 function generarCertificado(usuario) {

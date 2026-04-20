@@ -24,6 +24,7 @@
     <nav class="dash-nav">
       <ul>
         <li><button class="nav-btn active" data-panel="resumenCuenta">&#127968; Mi cuenta</button></li>
+        <li><button class="nav-btn" data-panel="transacciones">&#128203; Transacciones</button></li>
         <li><button class="nav-btn" data-panel="consignacion">&#128176; Consignación</button></li>
         <li><button class="nav-btn" data-panel="retiro">&#128181; Retiro</button></li>
         <li><button class="nav-btn" data-panel="servicios">&#9889; Servicios públicos</button></li>
@@ -59,7 +60,27 @@
         </div>
       </section>
 
-
+      <!-- ── Panel: resumen de transacciones ── -->
+      <section id="panel-transacciones" class="panel">
+        <h2 class="panel-title">&#128203; últimas transacciones</h2>
+        <div class="table-wrap">
+          <table class="tx-table" id="txTable">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Referencia</th>
+                <th>Tipo</th>
+                <th>Concepto</th>
+                <th>Valor</th>
+              </tr>
+            </thead>
+            <tbody id="txBody">
+              <tr><td colspan="5" class="empty-row">Sin transacciones registradas.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <button class="btn-print" onclick="window.print()">&#128438; Imprimir resumen</button>
+      </section>
 
       <!-- ── Panel: consignación ── -->
       <section id="panel-consignacion" class="panel">
