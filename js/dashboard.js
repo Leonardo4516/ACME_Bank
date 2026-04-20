@@ -51,6 +51,8 @@ function poblarTransacciones(numeroCuenta) {
 
   if (!ultimas.length) return;
 
+// Código que va agregando la última transacción al html
+
   body.innerHTML = ultimas.map(tx => `
     <tr>
       <td>${tx.fecha}</td>
